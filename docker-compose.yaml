@@ -1,0 +1,19 @@
+services:
+  backend:
+    image: 4-backend:latest # для swarm деплоя / для просто білда, замінити image на build: .
+    environment:
+      - APP_STORE=redis
+      - APP_REDIS_URL=redis://redis:6379/0
+    ports:
+      - "8088:8088"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8088/health || exit 1"]
+  redis:
+    image: redis:alpine
+    healthcheck:
+      test: ["CMD", 'redis-cli', 'ping']
+    volumes:
+      - ./redis-data:/data
+
+volumes:
+  redis-data:
